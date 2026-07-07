@@ -41,8 +41,14 @@
             @endif
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <input type="text" value="{{ auth()->user()->name }}" disabled
-                    class="p-2 border rounded shadow-sm outline-none bg-gray-100 text-gray-500">
+                <select name="user_id" id="user_id" aria-label="Staff Name" required
+                    class="p-2 border rounded shadow-sm outline-none focus:ring-2 focus:ring-blue-400 bg-white text-sm">
+                    @foreach($users as $user)
+                        <option value="{{ $user->id }}" {{ auth()->id() == $user->id ? 'selected' : '' }}>
+                            {{ $user->name }} - {{ $user->position ?? 'Staff' }}
+                        </option>
+                    @endforeach
+                </select>
                 <input type="date" name="program_date" id="programDate" aria-label="Program Date" required value="{{ old('program_date') }}"
                     class="p-2 border rounded shadow-sm outline-none focus:ring-2 focus:ring-blue-400">
             </div>

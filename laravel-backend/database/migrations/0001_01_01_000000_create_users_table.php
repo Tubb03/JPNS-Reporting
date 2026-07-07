@@ -18,6 +18,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('role')->default('staff');
+            $table->string('position')->nullable();
             $table->string('unit')->nullable();
             $table->rememberToken();
             $table->timestamps();

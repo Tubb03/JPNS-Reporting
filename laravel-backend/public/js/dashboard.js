@@ -37,6 +37,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentLimit = 12;
     let unitChartInstance = null;
 
+    const filterStaffDashboard = document.getElementById('filterStaffDashboard');
+    const allUsers = window.LaravelUsers || [];
+
+    if (filterStaffDashboard) {
+        filterStaffDashboard.innerHTML = '<option value="All">All Staff</option>';
+        allUsers.forEach(user => {
+            const option = document.createElement('option');
+            option.value = user.name;
+            option.textContent = user.name + (user.position ? ' - ' + user.position : '');
+            filterStaffDashboard.appendChild(option);
+        });
+    }
+
     const filterUnit = document.getElementById('filterUnit');
     if (filterUnit) {
         const units = new Set();
@@ -57,6 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (resetLimit) currentLimit = 12;
 
         const unit = filter.value;
+        const staffFilterName = filterStaffDashboard ? filterStaffDashboard.value : "All";
         const search = searchInput.value.toLowerCase();
 
         const sDate = startDate.value ? new Date(startDate.value) : null;
@@ -65,9 +79,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         currentFiltered = allReports.filter(item => {
             const mUnit = unit === "All" || unit === "" || item.unit === unit;
+            const userName = item.user?.name || item.name || '';
+            const mStaff = staffFilterName === "All" || userName === staffFilterName;
             
             const progName = item.program_name || item.program || '';
-            const userName = item.user?.name || item.name || '';
             const mSearch = progName.toLowerCase().includes(search) || userName.toLowerCase().includes(search);
 
             let mDate = true;
@@ -77,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (eDate && itemDate > eDate) mDate = false;
             }
 
-            return mUnit && mSearch && mDate;
+            return mUnit && mStaff && mSearch && mDate;
         });
 
         renderUnitChart(currentFiltered);
@@ -177,6 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     filter.addEventListener('change', () => refreshUI(true));
+    if (filterStaffDashboard) filterStaffDashboard.addEventListener('change', () => refreshUI(true));
     searchInput.addEventListener('input', () => refreshUI(true));
     startDate.addEventListener('change', () => refreshUI(true));
     endDate.addEventListener('change', () => refreshUI(true));

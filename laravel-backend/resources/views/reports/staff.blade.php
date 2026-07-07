@@ -75,6 +75,7 @@
 
     <script>
         window.LaravelReports = @json($reports);
+        window.LaravelUsers = @json($users);
         window.CurrentUserEmail = "{{ auth()->user()->email ?? '' }}";
         window.LogoutRoute = "{{ route('logout') }}";
         window.csrfToken = "{{ csrf_token() }}";

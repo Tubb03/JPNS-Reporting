@@ -8,9 +8,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const ADMIN_PIN = "1234";
     let allReports = window.LaravelReports || [];
+    let allUsers = window.LaravelUsers || [];
     let currentLimit = 12;
 
     const staffByUnit = {};
+    
+    allUsers.forEach(user => {
+        const unit = user.unit || 'Semua Unit';
+        const staffName = user.name;
+        if (staffName) {
+            if (!staffByUnit[unit]) {
+                staffByUnit[unit] = new Set();
+            }
+            staffByUnit[unit].add(staffName);
+        }
+    });
+
     allReports.forEach(item => {
         const unit = item.unit;
         const staffName = item.user?.name || item.name;

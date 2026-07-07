@@ -12,12 +12,14 @@ class ReportController extends Controller
 {
     public function create()
     {
-        return view('reports.create');
+        $users = \App\Models\User::orderBy('name')->get();
+        return view('reports.create', compact('users'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'user_id' => 'required|exists:users,id',
             'unit' => 'required|string|max:100',
             'program_name' => 'required|string|max:100',
             'program_date' => 'required|date',
@@ -29,7 +31,7 @@ class ReportController extends Controller
         ]);
 
         $report = Report::create([
-            'user_id' => auth()->id(),
+            'user_id' => $validated['user_id'],
             'unit' => $validated['unit'],
             'program_name' => $validated['program_name'],
             'program_date' => $validated['program_date'],
@@ -131,7 +133,8 @@ class ReportController extends Controller
     public function staff()
     {
         $reports = Report::with('images', 'user')->latest()->get();
-        return view('reports.staff', compact('reports'));
+        $users = \App\Models\User::orderBy('name')->get();
+        return view('reports.staff', compact('reports', 'users'));
     }
 
     public function show(Report $report)
