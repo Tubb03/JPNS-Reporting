@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,22 +15,27 @@
             <div class="flex items-center gap-3">
                 <img src="{{ asset('KPM Logo.png') }}" alt="Logo" class="h-12 w-auto">
                 <div>
-                    <h1 class="text-2xl md:text-3xl font-black text-blue-900 tracking-tight leading-none">One Page Report</h1>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Sektor Sumber dan Teknologi Pendidikan</p>
+                    <h1 class="text-2xl md:text-3xl font-black text-blue-900 tracking-tight leading-none">One Page
+                        Report</h1>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Sektor Sumber dan Teknologi
+                        Pendidikan</p>
                 </div>
             </div>
             <div class="text-right">
-                <p id="currentUserDisplay" class="text-xs font-bold text-gray-600 mb-1">{{ auth()->user()->email ?? '' }}</p>
+                <p id="currentUserDisplay" class="text-xs font-bold text-gray-600 mb-1">
+                    {{ auth()->user()->email ?? '' }}
+                </p>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="bg-red-50 text-red-600 border border-red-200 px-3 py-1 rounded shadow-sm text-xs font-bold hover:bg-red-100 transition whitespace-nowrap">Logout</button>
+                    <button type="submit"
+                        class="bg-red-50 text-red-600 border border-red-200 px-3 py-1 rounded shadow-sm text-xs font-bold hover:bg-red-100 transition whitespace-nowrap">Logout</button>
                 </form>
             </div>
         </div>
 
         <form action="{{ route('reports.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
-            
+
             @if ($errors->any())
                 <div class="bg-red-50 text-red-600 p-3 rounded-lg text-sm font-bold border border-red-200">
                     <ul>
@@ -49,7 +55,8 @@
                         </option>
                     @endforeach
                 </select>
-                <input type="date" name="program_date" id="programDate" aria-label="Program Date" required value="{{ old('program_date') }}"
+                <input type="date" name="program_date" id="programDate" aria-label="Program Date" required
+                    value="{{ old('program_date') }}"
                     class="p-2 border rounded shadow-sm outline-none focus:ring-2 focus:ring-blue-400">
             </div>
 
@@ -57,8 +64,8 @@
                 aria-label="Program or Activity Title" required value="{{ old('program_name') }}" maxlength="100"
                 class="w-full p-2 border rounded shadow-sm outline-none focus:ring-2 focus:ring-blue-400">
 
-            <input list="unit-list" name="unit" id="unit" aria-label="Unit Selection" placeholder="Select or search unit..."
-                value="{{ old('unit') }}"
+            <input list="unit-list" name="unit" id="unit" aria-label="Unit Selection"
+                placeholder="Select or search unit..." value="{{ old('unit') }}"
                 class="w-full p-2 border rounded bg-white shadow-sm outline-none focus:ring-2 focus:ring-blue-400">
             <datalist id="unit-list">
                 <option value="Unit Dasar dan Latihan">
@@ -69,31 +76,36 @@
                 <option value="Unit Pelantar Pembelajaran">
             </datalist>
 
-            <textarea name="description" id="description" rows="2" placeholder="Short Summary (for Dashboard)" aria-label="Short Summary" maxlength="150"
+            <textarea name="description" id="description" rows="2" placeholder="Short Summary (for Dashboard)"
+                aria-label="Short Summary" maxlength="150"
                 class="w-full p-2 border rounded outline-none focus:ring-2 focus:ring-blue-400 shadow-sm">{{ old('description') }}</textarea>
-            
+
             <div>
-                <textarea name="objective" id="objective" rows="2" placeholder="Program Objective" aria-label="Program Objective" maxlength="300"
+                <textarea name="objective" id="objective" rows="2" placeholder="Program Objective"
+                    aria-label="Program Objective" maxlength="300"
                     class="w-full p-2 border rounded outline-none focus:ring-2 focus:ring-blue-400 shadow-sm">{{ old('objective') }}</textarea>
                 <div class="text-right text-[11px] text-gray-500 mt-1 font-semibold tracking-wide flex justify-between">
-                    <span class="text-red-500 font-black tracking-widest uppercase text-[10px]">Strict: Max 300 Characters</span>
+                    <span class="text-red-500 font-black tracking-widest uppercase text-[10px]">Strict: Max 300
+                        Characters</span>
                     <span>Word count: <span id="objectiveWordCount" class="text-blue-600">0</span></span>
                 </div>
             </div>
-            
+
             <div>
                 <textarea name="full_report" id="fullReport" rows="5" placeholder="Detailed Report Content"
                     aria-label="Detailed Report Content" required maxlength="1500"
                     class="w-full p-2 border rounded outline-none focus:ring-2 focus:ring-blue-400 shadow-sm">{{ old('full_report') }}</textarea>
                 <div class="text-right text-[11px] text-gray-500 mt-1 font-semibold tracking-wide flex justify-between">
-                    <span class="text-red-500 font-black tracking-widest uppercase text-[10px]">Strict: Max 1500 Characters</span>
+                    <span class="text-red-500 font-black tracking-widest uppercase text-[10px]">Strict: Max 1500
+                        Characters</span>
                     <span>Word count: <span id="fullReportWordCount" class="text-blue-600">0</span></span>
                 </div>
             </div>
 
             <div class="bg-blue-50 p-6 rounded-xl border-2 border-dashed border-blue-200">
                 <label class="block text-sm font-bold text-blue-800 mb-2">Upload Program Photos (Optional)</label>
-                <input type="file" name="images[]" id="imageUpload" accept="image/*" aria-label="Upload Program Photos" multiple
+                <input type="file" name="images[]" id="imageUpload" accept="image/*" aria-label="Upload Program Photos"
+                    multiple
                     class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
                 <div id="previewGallery" class="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-4"></div>
             </div>
@@ -104,7 +116,8 @@
         </form>
 
         <div class="mt-6 text-center">
-            <a href="{{ route('dashboard') }}" class="text-blue-600 hover:underline text-sm font-bold">← Back to Dashboard</a>
+            <a href="{{ route('dashboard') }}" class="text-blue-600 hover:underline text-sm font-bold">← Back to
+                Dashboard</a>
         </div>
     </div>
 
@@ -155,4 +168,5 @@
         });
     </script>
 </body>
+
 </html>
