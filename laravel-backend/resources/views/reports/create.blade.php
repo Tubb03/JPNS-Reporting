@@ -154,7 +154,7 @@
                 reader.onload = (ev) => {
                     const div = document.createElement('div');
                     div.className = "relative group";
-                    div.innerHTML = \`<img src="\${ev.target.result}" class="w-full h-20 object-cover rounded shadow-sm border">\`;
+                    div.innerHTML = `<img src="${ev.target.result}" class="w-full h-20 object-cover rounded shadow-sm border">`;
                     previewGallery.appendChild(div);
                 };
                 reader.readAsDataURL(file);

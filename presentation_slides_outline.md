@@ -46,7 +46,9 @@ This document provides a structured, slide-by-slide outline to help you prepare 
 
 ### Slide 7: Dynamic Dashboard & Analytics
 - **Dynamic Filtering:** Explain how dropdowns (like filtering by Unit) automatically fetch active data from the database instead of using hardcoded lists, ensuring the UI is always up to date.
+  - *Speaker Note:* "One of the key enhancements I made was to the dashboard's filtering system. Instead of hardcoding the list of departments or units, the system uses AJAX to dynamically query the database for units that have actively submitted reports. This means if a new unit submits a report today, they automatically appear in the filter dropdown immediately without any code changes."
 - **Data Visualization:** Mention how the dashboard helps admins track sector activities, monitor user submissions, and flag irregularities at a glance.
+  - *Speaker Note:* "The dashboard isn't just a list of data; it provides immediate visual insights. Administrators can instantly see which units are most active, track month-over-month submission trends, and quickly spot any missing reports. This transforms raw data into actionable intelligence for the SSTP management."
 - *Visuals to Include:* A screenshot of the Admin Dashboard showing data or charts.
 
 ### Slide 8: Technical Challenges & Solutions
